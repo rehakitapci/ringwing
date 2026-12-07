@@ -1,0 +1,36 @@
+:root { --zemin: #06122a; --kart: #0c2140; --cizgi: #1d3f6b; --yazi: #eef5ff; --soluk: #a9bfdc; --altin: #ffc43c; --koyu: #030a19; }
+* { box-sizing: border-box; }
+html { background: var(--zemin); }
+body { margin: 0; min-height: 100vh; background: var(--zemin) radial-gradient(120% 700px at 50% 0%, #13467a 0%, var(--zemin) 100%) no-repeat; color: var(--yazi);
+       font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+a { color: var(--altin); }
+.ust { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 12px 16px;
+       background: var(--koyu); border-bottom: 1px solid var(--cizgi); }
+.ust a { color: var(--yazi); text-decoration: none; }
+.ust nav a:hover { color: var(--altin); }
+.marka { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+.marka img { border-radius: 10px; }
+nav { display: flex; gap: 16px; flex-wrap: wrap; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 40px; }
+main section, .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 16px; padding: 18px 20px; margin: 16px 0; }
+h1 { font-size: 28px; line-height: 1.25; margin: 8px 0 4px; color: #fff; }
+h2 { font-size: 20px; margin: 0 0 8px; color: var(--altin); }
+strong { color: #fff; }
+.not { color: var(--soluk); font-size: 15px; }
+ul { padding-left: 22px; }
+.kahraman { text-align: center; }
+.kahraman img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 8px 26px rgba(0,0,0,.45), 0 0 0 1px rgba(255,196,60,.35); }
+.alt { text-align: center; color: var(--soluk); font-size: 14px; padding: 16px; }
+@media (max-width: 480px) { body { font-size: 16px; } h1 { font-size: 24px; } }
+[hidden] { display: none !important; }
+.indir { text-align: center; }
+.magazalar { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 12px 0 6px; }
+.magaza { display: inline-flex; flex-direction: column; align-items: flex-start; min-width: 190px; padding: 10px 20px; border-radius: 12px;
+          background: #000; color: #fff; font-weight: 800; font-size: 22px; line-height: 1.15; text-decoration: none; border: 1px solid #555; }
+.magaza .ust-yazi { font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.magaza.yakinda { background: #16355e; border-color: var(--cizgi); }
+.dil-sec { text-align: center; margin-top: 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0; }
+th, td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--cizgi); }
+th { color: var(--altin); font-weight: 700; }
+@media (max-width: 560px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border: 0; padding: 2px 0; } tr { border-bottom: 1px solid var(--cizgi); padding: 8px 0; } td:first-child { font-weight: 700; color: #fff; } }

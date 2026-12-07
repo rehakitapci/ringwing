@@ -1,0 +1,64 @@
+---
+layout: sayfa
+title: "Ringwing: Jet Yarışı"
+lang: tr
+aciklama: "Ringwing: Jet Racing – halkaların, kemerlerin ve köprülerin arasından jet yarışı. App Store."
+og_baslik: "Ringwing: Jet Racing"
+---
+{% comment %}
+  İki dilli giriş sayfası: telefonun diline göre Türkçe / İngilizce (altta elle değiştirilebilir).
+  App Store adresi _config.yml'de (appstore); boşken "Yakında" yazar.
+{% endcomment %}
+<section class="kahraman">
+  <img src="assets/ikon.png" alt="Ringwing">
+  <h1 data-dil="tr">Ringwing: Jet Yarışı</h1>
+  <h1 data-dil="en" lang="en" hidden>Ringwing: Jet Racing</h1>
+  <p data-dil="tr">Gaz kolunu sonuna kadar it, halkaların içinden uç. Kıyıdaki kaya kemerlerinden kanyon boğazlarına ve gece
+     ışıklı gökdelenlere 12 parkur, pervaneliden ses hızını aşan jetlere 12 uçak, dünyanın hayaletleriyle yarış, canlı yarış
+     ve it dalaşı.</p>
+  <p data-dil="en" lang="en" hidden>Push the throttle to the max and thread the rings. Twelve courses from sea arches to canyon
+     gorges and night-lit towers, twelve aircraft from prop planes to supersonic jets, world ghosts, live races and
+     dogfights.</p>
+</section>
+<section class="indir" id="indir">
+  <h2 data-dil="tr">İndir</h2>
+  <h2 data-dil="en" lang="en" hidden>Download</h2>
+  <div class="magazalar">
+    {% if site.appstore and site.appstore != "" %}
+    <a class="magaza" href="{{ site.appstore }}"><span class="ust-yazi" data-dil="tr">İndir:</span><span class="ust-yazi" data-dil="en" lang="en" hidden>Download on the</span>App Store</a>
+    {% else %}
+    <span class="magaza yakinda"><span class="ust-yazi" data-dil="tr">Yakında</span><span class="ust-yazi" data-dil="en" lang="en" hidden>Coming soon</span>App Store</span>
+    {% endif %}
+  </div>
+  <p class="not" data-dil="tr">iPhone ve iPad için. Sahil Halkaları parkuru ve iki jet ücretsiz; tek seferlik Tam Sürüm satın
+     alımı geri kalanını açar. Reklam yok, abonelik yok.</p>
+  <p class="not" data-dil="en" lang="en" hidden>For iPhone and iPad. The Seaside Rings course and two jets are free; a one-time
+     Full Game purchase unlocks the rest. No ads, no subscription.</p>
+</section>
+<section>
+  <h2 data-dil="tr">Bağlantılar</h2>
+  <h2 data-dil="en" lang="en" hidden>Links</h2>
+  <ul>
+    <li><a href="gizlilik.html">Gizlilik Politikası</a> · <a href="privacy.html" lang="en">Privacy Policy</a></li>
+    <li><a href="destek.html">Destek ve sık sorulan sorular</a> · <a href="support.html" lang="en">Support</a></li>
+    <li><span data-dil="tr">İletişim:</span><span data-dil="en" lang="en" hidden>Contact:</span>
+        <a href="mailto:{{ site.eposta }}">{{ site.eposta }}</a></li>
+  </ul>
+  <p class="not dil-sec"><a href="#tr" data-sec="tr">Türkçe</a> · <a href="#en" data-sec="en" lang="en">English</a></p>
+</section>
+<script>
+(function () {
+  function uygula(dil) {
+    var en = dil === 'en';
+    document.documentElement.lang = en ? 'en' : 'tr';
+    document.querySelectorAll('[data-dil]').forEach(function (e) { e.hidden = (e.getAttribute('data-dil') === 'en') !== en; });
+    document.title = en ? 'Ringwing: Jet Racing' : 'Ringwing: Jet Yarışı';
+  }
+  var h = location.hash.replace('#', '');
+  var dil = h === 'en' || h === 'tr' ? h : (/^tr\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || 'tr') ? 'tr' : 'en');
+  uygula(dil);
+  document.querySelectorAll('[data-sec]').forEach(function (a) {
+    a.addEventListener('click', function (ev) { ev.preventDefault(); var d = a.getAttribute('data-sec'); history.replaceState(null, '', '#' + d); uygula(d); });
+  });
+})();
+</script>
